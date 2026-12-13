@@ -1,6 +1,6 @@
 {
   "info": {
-     "_postman_id": "5b1f8a52-3c4d-4e6a-9a77-2f0c1e8d9b11",
+
     "name": "Vigilant AI API",
     "description": "Vigilant AI REST API (prefix /api/v1). Import together with vigilant-ai.postman_environment.json. Set the token variable from the login response (accessToken).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
