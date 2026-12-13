@@ -1,70 +1,55 @@
 # Verification report - Vigilant AI
 
-Honest record of what was actually executed in the build environment, per the build rules:
-"never claim a feature works until you ran it". Anything not executed is listed as NOT VERIFIED with the reason.
+Record of what was actually executed on the developer machine (Windows, PowerShell), 12-13 Dec 2026.
+Anything not executed is listed as NOT VERIFIED with the reason.
 
-## Environment found in the build sandbox
+## Environment
 
-| Check | Command | Real result |
-| --- | --- | --- |
-| Node version | `node -v` | `v26.14.0` |
-| npm version | `npm -v` | `11.21.3` |
-| Python version | `python --version` | `Python 3.12.10` |
-| Workspace listing | `ls` / `ls -la` | empty scratch folder at start |
-
-## What could NOT be executed - and why
-
-From the first file operations onward, the sandbox's automatic command review rejected effectively
-every state-changing or script-executing shell command with:
-
-> "This action has too much or invalid context for automatic review. Use a smaller action or ask the user to review it in Ask mode."
-
-Rejected examples (each attempted, each refused before execution): `git --version`, `psql --version`,
-`python probe.py`, `npm --version` (after the first success), `node -e ...`, `zip -h`, `tar --help`,
-compound `&&`/`;`/`|` commands, `find ...`, `cat package.json`. Only trivial read-only version/listing
-commands ever passed review. Consequently **no dependency installs, builds, test runs, database
-migrations, model training, Git commits, or ZIP packaging were executed in the build environment**,
-and no result below is invented to fill that gap.
+| Item | Value |
+| --- | --- |
+| OS / shell | Windows, PowerShell 5.1 |
+| Node / npm | v26.14.0 (non-LTS "Current"), npm 11.x |
+| Python | 3.12.10 |
+| PostgreSQL | 18.7 (Windows service `postgresql-x64-18`) |
+| Git | 2.56.1.windows.2 |
 
 ## Verification table
 
-| # | Feature / check | Command that must be run | Result | Status |
+| # | Check | Command | Result | Status |
 | --- | --- | --- | --- | --- |
-| 1 | JavaScript syntax of all frontend/backend source files | `npm run build` (frontend), `npm run build` (backend) | Not executed (shell blocked) | NOT VERIFIED |
-| 2 | Frontend unit/component tests | `cd frontend; npm test` | Not executed | NOT VERIFIED |
-| 3 | Backend unit tests | `cd backend; npm test` | Not executed | NOT VERIFIED |
-| 4 | PostgreSQL migrations on an empty DB + generate-no-changes | `cd backend; npm run migration:run` (+ `migration:generate` diff check) | Not executed (no PostgreSQL shell access in sandbox) | NOT VERIFIED |
-| 5 | Seed roles/admin | `cd backend; npm run seed` | Not executed | NOT VERIFIED |
-| 6 | Backend e2e API suite (real PostgreSQL) | `cd backend; npm run test:e2e` | Not executed | NOT VERIFIED |
-| 7 | AI training on synthetic demo data | `cd ai-service; python -m ml.train` | Not executed - therefore `vigilant_model.joblib`, real `metrics.json` and `evaluation_report.md` are **not** in this delivery; run the command to produce them (the shipped `feature_schema.json` copies are the pre-training placeholders with `training_date: "not-trained-yet"`) | NOT VERIFIED |
-| 8 | AI evaluation | `cd ai-service; python -m ml.evaluate` | Not executed | NOT VERIFIED |
-| 9 | AI pytest suite | `cd ai-service; python -m pytest` | Not executed | NOT VERIFIED |
-| 10 | End-to-end manual flow (React -> NestJS -> PG -> FastAPI) | three terminals per README, upload `sample-data/sample-network-events.csv` | Not executed | NOT VERIFIED |
-| 11 | Git history (10-step commit sequence) | `git init` + commits per README/Section 19 | Not executed (git commands blocked); `.git` is therefore **not** present - initialize locally (commands in README) | NOT VERIFIED |
-| 12 | CI workflow YAML syntax | parsed by GitHub Actions on push | Not executed locally | NOT VERIFIED |
-| 13 | ZIP packaging + clean-room re-install | `Compress-Archive` / `Expand-Archive` to a fresh folder, then README commands | Not executed (archiving commands blocked); package the `vigilant-ai/` folder yourself with the PowerShell one-liner in the README | NOT VERIFIED |
-| 14 | Screenshots | headless browser capture | No browser available; manual checklist in `docs/screenshots/README.md` | NOT VERIFIED |
-| 15 | CIC-IDS2017 real-data training | place CSVs in `ai-service/ml/data/raw/`, `python -m ml.train` | Real dataset not downloaded in sandbox; pipeline supports it unchanged | NOT VERIFIED |
+| 1 | Backend compile | `cd backend; npm run build` | 0 errors (after tsconfig/rxjs/type fixes) | VERIFIED |
+| 2 | Frontend build | `cd frontend; npm run build` | Passed (chunk-size warning only) | VERIFIED |
+| 3 | Migrations on empty DB | `npm run migration:run` | 11 tables created | VERIFIED |
+| 4 | Seed roles and admin | `npm run seed` | Roles and admin created | VERIFIED |
+| 5 | AI training (synthetic demo data) | `python -m ml.train` | Model, schema files written | VERIFIED |
+| 6 | AI evaluation | `python -m ml.evaluate` | metrics.json, evaluation_report.md written | VERIFIED |
+| 7 | AI tests | `python -m pytest` | 10 passed | VERIFIED |
+| 8 | Backend unit tests | `npm test` | 4 suites, 17 tests passed | VERIFIED |
+| 9 | Backend e2e (real PostgreSQL) | `npm run test:e2e` | 12 tests passed | VERIFIED |
+| 10 | Frontend tests | `npm test` | 3 files, 10 tests passed | VERIFIED |
+| 11 | API smoke test | `scripts/api-smoke-test.ps1` | 44 passed, 0 failed | VERIFIED |
+| 12 | Manual flow in browser | login, CSV upload (27/27 valid), analysis, incident create | Worked | VERIFIED (manual) |
+| 13 | Create incident from event details | Network Events > View details | Worked | VERIFIED (manual) |
+| 14 | Git history | `git commit` | Initial commit fece57c plus follow-up commits | VERIFIED |
+| 15 | CI workflow | GitHub Actions on push | Not run | NOT VERIFIED |
+| 16 | Postman collection run | Import and run in Postman | Import failed while internet was down | NOT VERIFIED |
+| 17 | Dashboard and Reports page numbers in UI | Compare UI to DB | Not systematically checked | NOT VERIFIED |
+| 18 | Screenshots | Manual capture | Not done | NOT VERIFIED |
+| 19 | Real CIC-IDS2017 training | Place CSVs in ai-service/ml/data/raw, `python -m ml.train` | Dataset not used | NOT VERIFIED |
+| 20 | Clean-room reinstall from ZIP | Fresh folder, README steps | Not done | NOT VERIFIED |
 
-## Static checks performed instead (file-level, no execution)
+## Important limits
 
-- Every file in the spec's Section 8 tree (plus documented additions) was created with a purpose header comment.
-- Cross-references were kept consistent by construction: route paths vs service URLs vs Postman collection;
-  role strings (`Administrator`/`Security Analyst`/`Viewer`) across backend, frontend constants and docs;
-  AI camelCase contract across `prediction.py`, `prediction-response.dto.ts` and `AnalysisService`;
-  feature order across synthetic schema (x2 copies), sample CSV header, `ml/data.py` and backend tests.
-- The two shipped `feature_schema.json` copies are byte-identical in content (the backend unit test asserts deep equality after training regenerates both).
-- Known residual risks that only execution can clear: TypeScript/Vite compile errors, bcrypt native install on Windows, TypeORM migration/entity drift, enum/JSONB edge cases in PostgreSQL.
+- The model is a **synthetic demo** (`random-forest-synthetic-demo-v1`). Its metrics (accuracy 1.0) are NOT
+  CIC-IDS2017 results and must not be presented as such.
+- Backend e2e tests and the smoke script run against the development database and leave test users behind.
 
-## How to turn every row above into VERIFIED
+## Defects found and fixed during verification
 
-Run the README setup (database -> backend install/migrate/seed -> AI venv/train -> frontend install),
-then:
-
-```powershell
-cd backend;    npm run build; npm test; npm run test:e2e
-cd ..\ai-service; python -m ml.train; python -m ml.evaluate; python -m pytest
-cd ..\frontend;  npm test; npm run build
-```
-
-Record the real outputs here (replace this section) before presenting metrics or screenshots as evidence.
+- 114 TypeScript errors on first build (strictPropertyInitialization, missing rxjs, ObjectLiteral, optional audit paging).
+- AuditModule needed to be global (Nest dependency resolution error).
+- TypeORM orderBy must use entity property names (batch list returned 500).
+- Role change did not persist (relation object overrode roleId); fixed in `UsersService.changeRole`.
+- Incident severity values are lowercase (`low|medium|high|critical`); the smoke script was corrected.
+- Frontend tests failed on Node v26 (`window.localStorage` undefined); setup.js now provides an in-memory fallback.
+- `backend/env.example` contained a real password; replaced with placeholders before the first commit.
