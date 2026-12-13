@@ -1,0 +1,1 @@
+# Purpose: keeps this folder in Git. Place real CIC-IDS2017 CSV files here (ignored by .gitignore) and run: python -m ml.train

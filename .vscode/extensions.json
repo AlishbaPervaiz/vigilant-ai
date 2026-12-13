@@ -1,0 +1,10 @@
+{
+  // Purpose: recommended extensions so a learner gets the same tooling in VS Code.
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "ms-python.python",
+    "ms-vscode.vscode-typescript-next",
+    "bradlc.vscode-tailwindcss"
+  ]
+}

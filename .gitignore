@@ -1,0 +1,19 @@
+# Purpose: ignore secrets, dependencies and generated data. Keeps .env.example and .gitkeep files.
+.env
+**/.env
+node_modules/
+.venv/
+dist/
+build/
+__pycache__/
+*.pyc
+ai-service/ml/data/raw/*
+!ai-service/ml/data/raw/.gitkeep
+ai-service/ml/data/processed/*
+!ai-service/ml/data/processed/.gitkeep
+*.log
+.DS_Store
+Thumbs.db
+coverage/
+.env.*
+!.env.example

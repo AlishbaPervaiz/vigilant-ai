@@ -1,0 +1,71 @@
+/* Purpose: Global Vigilant AI styles - palette, modal, toasts, badges, feature box.
+   Connects to: main.jsx (imported first), all components. Palette: dark navy + blue accent, WCAG-conscious contrast. */
+
+:root {
+  --vigilant-navy: #0d2240;
+  --vigilant-navy-2: #123a6d;
+  --vigilant-blue: #1f6fd6;
+  --vigilant-orange: #d97706;
+  --vigilant-surface: #f4f6fa;
+  --vigilant-border: #d9e1ec;
+}
+
+body {
+  background-color: var(--vigilant-surface);
+  color: #17233b;
+}
+
+.bg-orange {
+  background-color: var(--vigilant-orange) !important;
+  color: #fff !important;
+}
+
+.card {
+  border-color: var(--vigilant-border);
+  border-radius: 0.5rem;
+}
+
+.feature-box {
+  background: #0d2240;
+  color: #e8f1ff;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  max-height: 320px;
+  overflow: auto;
+  font-size: 0.8rem;
+}
+
+/* Custom modal (Bootstrap JS is intentionally not required) */
+.modal-backdrop-custom {
+  position: fixed;
+  inset: 0;
+  background: rgba(13, 34, 64, 0.55);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem;
+  overflow-y: auto;
+  z-index: 1080;
+}
+
+.modal-custom {
+  background: #fff;
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+  width: 100%;
+  max-width: 560px;
+  box-shadow: 0 12px 32px rgba(13, 34, 64, 0.35);
+}
+
+.modal-lg-custom {
+  max-width: 880px;
+}
+
+/* Toasts */
+.toast-stack {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1090;
+  width: min(380px, calc(100vw - 2rem));
+}

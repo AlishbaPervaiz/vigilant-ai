@@ -1,0 +1,193 @@
+/* Purpose: App shell layout - dark navy sidebar, topbar, dropdown panels, footer, responsive rules.
+   Connects to: Sidebar/Topbar/MainLayout components. Sidebar collapses off-canvas under 768px. */
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 248px;
+  flex-shrink: 0;
+  background: var(--vigilant-navy);
+  color: #dbe7f7;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sidebar-title {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #fff;
+}
+
+.sidebar-subtitle {
+  font-size: 0.72rem;
+  color: #9db8d9;
+}
+
+.sidebar-nav {
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.sidebar-link {
+  color: #dbe7f7;
+  text-decoration: none;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.4rem;
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #fff;
+}
+
+.sidebar-link.active {
+  background: var(--vigilant-blue);
+  color: #fff;
+}
+
+.sidebar-icon {
+  width: 1.2rem;
+  text-align: center;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 1rem;
+  font-size: 0.72rem;
+  color: #9db8d9;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--vigilant-border);
+  padding: 0.65rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.topbar-title {
+  font-size: 1.15rem;
+  margin: 0;
+  flex: 1;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.dropdown-wrap {
+  position: relative;
+}
+
+.dropdown-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.4rem);
+  background: #fff;
+  border: 1px solid var(--vigilant-border);
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 28px rgba(13, 34, 64, 0.18);
+  min-width: 220px;
+  z-index: 1030;
+  overflow: hidden;
+}
+
+.dropdown-panel-wide {
+  width: min(360px, calc(100vw - 2rem));
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.dropdown-item-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 0.6rem 1rem;
+}
+
+.dropdown-item-btn:hover {
+  background: #eef3fa;
+}
+
+.notification-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--vigilant-border);
+  padding: 0.6rem 1rem;
+}
+
+.notification-item:hover {
+  background: #eef3fa;
+}
+
+.app-footer {
+  margin-top: auto;
+  padding: 1rem;
+  font-size: 0.78rem;
+  color: #5b6b82;
+  border-top: 1px solid var(--vigilant-border);
+  background: #fff;
+}
+
+@media (max-width: 767.98px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 1040;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease-in-out;
+  }
+
+  .sidebar-open {
+    transform: translateX(0);
+    box-shadow: 0 0 32px rgba(0, 0, 0, 0.4);
+  }
+}
+
+@media print {
+  .sidebar,
+  .topbar,
+  .app-footer,
+  .print-hide {
+    display: none !important;
+  }
+}

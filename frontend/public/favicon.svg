@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Vigilant AI">
+  <path d="M32 3 12 10v22c0 13 8.5 23.5 20 29 11.5-5.5 20-16 20-29V10L32 3Z" fill="#123a6d"/>
+  <polyline points="20,33 27,33 31,24 36,41 39,33 44,33" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,181 @@
+{
+  "info": {
+     "_postman_id": "5b1f8a52-3c4d-4e6a-9a77-2f0c1e8d9b11",
+    "name": "Vigilant AI API",
+    "description": "Vigilant AI REST API (prefix /api/v1). Import together with vigilant-ai.postman_environment.json. Set the token variable from the login response (accessToken).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api/v1" },
+    { "key": "token", "value": "" },
+    { "key": "batchId", "value": "" },
+    { "key": "incidentId", "value": "" },
+    { "key": "userId", "value": "" },
+    { "key": "notificationId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health (public)",
+      "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"] } }
+    },
+    {
+      "name": "Auth - Register (always Viewer)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"viewer@example.com\",\n  \"fullName\": \"Demo Viewer\",\n  \"password\": \"ViewerPass123\"\n}" },
+        "url": { "raw": "{{baseUrl}}/auth/register", "host": ["{{baseUrl}}"], "path": ["auth", "register"] }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@vigilant.local\",\n  \"password\": \"AdminPass123\"\n}" },
+        "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+      }
+    },
+    {
+      "name": "Users - Me",
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "{{baseUrl}}/users/me", "host": ["{{baseUrl}}"], "path": ["users", "me"] } }
+    },
+    {
+      "name": "Users - Assignable (Admin/Analyst)",
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "{{baseUrl}}/users/assignable", "host": ["{{baseUrl}}"], "path": ["users", "assignable"] } }
+    },
+    {
+      "name": "Users - List (Admin)",
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "{{baseUrl}}/users?page=1&limit=20", "host": ["{{baseUrl}}"], "path": ["users"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "20" }] } }
+    },
+    {
+      "name": "Users - Create (Admin, ADDED)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"analyst@example.com\",\n  \"fullName\": \"Demo Analyst\",\n  \"password\": \"AnalystPass123\",\n  \"roleId\": 2\n}" },
+        "url": { "raw": "{{baseUrl}}/users", "host": ["{{baseUrl}}"], "path": ["users"] }
+      }
+    },
+    {
+      "name": "Users - Update info (Admin, ADDED)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"fullName\": \"Corrected Name\"\n}" },
+        "url": { "raw": "{{baseUrl}}/users/{{userId}}", "host": ["{{baseUrl}}"], "path": ["users", "{{userId}}"] }
+      }
+    },
+    {
+      "name": "Users - Change role (Admin)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"roleName\": \"Security Analyst\"\n}" },
+        "url": { "raw": "{{baseUrl}}/users/{{userId}}/role", "host": ["{{baseUrl}}"], "path": ["users", "{{userId}}", "role"] }
+      }
+    },
+    {
+      "name": "Users - Set status (Admin, ADDED)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"isActive\": false\n}" },
+        "url": { "raw": "{{baseUrl}}/users/{{userId}}/status", "host": ["{{baseUrl}}"], "path": ["users", "{{userId}}", "status"] }
+      }
+    },
+    {
+      "name": "Network Events - Upload CSV (Admin/Analyst)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "body": { "mode": "formdata", "formdata": [{ "key": "file", "type": "file", "src": "" }] },
+        "url": { "raw": "{{baseUrl}}/network-events/upload", "host": ["{{baseUrl}}"], "path": ["network-events", "upload"] }
+      }
+    },
+    {
+      "name": "Network Events - List",
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "{{baseUrl}}/network-events?page=1&limit=20", "host": ["{{baseUrl}}"], "path": ["network-events"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "20" }] } }
+    },
+    {
+      "name": "Network Events - Batches (ADDED)",
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "{{baseUrl}}/network-events/batches?page=1&limit=20", "host": ["{{baseUrl}}"], "path": ["network-events", "batches"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "20" }] } }
+    },
+    {
+      "name": "Network Events - Batch by id (ADDED)",
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "{{baseUrl}}/network-events/batches/{{batchId}}", "host": ["{{baseUrl}}"], "path": ["network-events", "batches", "{{batchId}}"] } }
+    },
+    {
+      "name": "Analysis - Trigger (Admin/Analyst)",
+      "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": { "raw": "{{baseUrl}}/analysis/{{batchId}}", "host": ["{{baseUrl}}"], "path": ["analysis", "{{batchId}}"] } }
+    },
+    {
+      "name": "Predictions - List",
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "{{baseUrl}}/predictions?page=1&limit=20", "host": ["{{baseUrl}}"], "path": ["predictions"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "20" }] } }
+    },
+    {
+      "name": "Incidents - Create (Admin/Analyst)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Investigate suspicious traffic\",\n  \"description\": \"Created from Postman\",\n  \"severity\": \"high\"\n}" },
+        "url": { "raw": "{{baseUrl}}/incidents", "host": ["{{baseUrl}}"], "path": ["incidents"] }
+      }
+    },
+    {
+      "name": "Incidents - List",
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "{{baseUrl}}/incidents?page=1&limit=20", "host": ["{{baseUrl}}"], "path": ["incidents"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "20" }] } }
+    },
+    {
+      "name": "Incidents - Details",
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "{{baseUrl}}/incidents/{{incidentId}}", "host": ["{{baseUrl}}"], "path": ["incidents", "{{incidentId}}"] } }
+    },
+    {
+      "name": "Incidents - Update (Admin/Analyst)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"status\": \"investigating\",\n  \"severity\": \"critical\"\n}" },
+        "url": { "raw": "{{baseUrl}}/incidents/{{incidentId}}", "host": ["{{baseUrl}}"], "path": ["incidents", "{{incidentId}}"] }
+      }
+    },
+    {
+      "name": "Incidents - Assign (Admin/Analyst)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"assigneeId\": \"{{userId}}\",\n  \"note\": \"Please investigate\"\n}" },
+        "url": { "raw": "{{baseUrl}}/incidents/{{incidentId}}/assignments", "host": ["{{baseUrl}}"], "path": ["incidents", "{{incidentId}}", "assignments"] }
+      }
+    },
+    {
+      "name": "Incidents - Comment (Admin/Analyst)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"body\": \"Initial triage complete.\"\n}" },
+        "url": { "raw": "{{baseUrl}}/incidents/{{incidentId}}/comments", "host": ["{{baseUrl}}"], "path": ["incidents", "{{incidentId}}", "comments"] }
+      }
+    },
+    {
+      "name": "Notifications - Mine (ADDED)",
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "{{baseUrl}}/notifications?page=1&limit=20", "host": ["{{baseUrl}}"], "path": ["notifications"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "20" }] } }
+    },
+    {
+      "name": "Notifications - Mark one read (ADDED)",
+      "request": { "method": "PATCH", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": { "raw": "{{baseUrl}}/notifications/{{notificationId}}/read", "host": ["{{baseUrl}}"], "path": ["notifications", "{{notificationId}}", "read"] } }
+    },
+    {
+      "name": "Notifications - Mark all read (ADDED)",
+      "request": { "method": "PATCH", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": { "raw": "{{baseUrl}}/notifications/read-all", "host": ["{{baseUrl}}"], "path": ["notifications", "read-all"] } }
+    },
+    {
+      "name": "Audit Logs - List (Admin)",
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "{{baseUrl}}/audit-logs?page=1&limit=20", "host": ["{{baseUrl}}"], "path": ["audit-logs"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "20" }] } }
+    },
+    {
+      "name": "Reports - Summary",
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "{{baseUrl}}/reports/summary", "host": ["{{baseUrl}}"], "path": ["reports", "summary"] } }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  // Purpose: shared VS Code workspace settings for all three services.
+  "editor.formatOnSave": false,
+  "editor.tabSize": 2,
+  "files.eol": "\n",
+  "files.trimTrailingWhitespace": true,
+  "python.testing.pytestEnabled": true,
+  "python.testing.pytestArgs": ["ai-service/tests"],
+  "typescript.tsdk": "backend/node_modules/typescript/lib"
+}

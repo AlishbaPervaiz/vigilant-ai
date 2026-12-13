@@ -1,0 +1,18 @@
+/* Purpose: Login/registration page layout (centered card on a navy backdrop).
+   Connects to: pages/auth/Login.jsx and Register.jsx. */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+  background: linear-gradient(160deg, var(--vigilant-navy) 0%, #17457e 100%);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 430px;
+  border-radius: 0.75rem;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+}
