@@ -42,7 +42,8 @@ def build_pipeline() -> Pipeline:
             (
                 "model",
                 RandomForestClassifier(
-                    n_estimators=200,
+                    n_estimators=100,
+                    min_samples_leaf=2,
                     class_weight="balanced",  # addresses class imbalance; macro + weighted metrics are reported
                     random_state=42,
                     n_jobs=-1,

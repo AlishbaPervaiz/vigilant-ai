@@ -15,6 +15,10 @@ RAW_DIR = AI_SERVICE_ROOT / "ml" / "data" / "raw"
 
 SYNTHETIC_MODEL_VERSION = "random-forest-synthetic-demo-v1"
 REAL_MODEL_VERSION = "random-forest-cicids2017-v1"
+# Real CIC-IDS2017 label names -> the application classes used by the backend/frontend.
+LABEL_MAP = {"DDoS": "DoS", "Bot": "Botnet", "Infilteration": "Infiltration"}
+# Keeps training small and fast: at most this many rows per label from each CSV file.
+MAX_ROWS_PER_CLASS_PER_FILE = 10000
 SYNTHETIC_DATASET_NAME = (
     "SYNTHETIC DEMO DATASET (labeled synthetic-demo; replace with real CIC-IDS2017 CSVs "
     "in ai-service/ml/data/raw and re-run training)"
@@ -248,6 +252,11 @@ def load_real_dataset(raw_dir: Path = RAW_DIR) -> Tuple[pd.DataFrame, Dict]:
         frame = _normalize_columns(pd.read_csv(path, low_memory=False))
         label_col = _find_label_column(frame)
         frame = frame.rename(columns={label_col: "Label"})
+        frame["Label"] = frame["Label"].astype(str).str.strip().replace(LABEL_MAP)
+        frame = pd.concat(
+            [g.sample(n=min(len(g), MAX_ROWS_PER_CLASS_PER_FILE), random_state=42) for _, g in frame.groupby("Label")],
+            ignore_index=True,
+        )
         frames.append(frame)
     if not frames:
         raise ValueError("No CSV files in ml/data/raw.")
